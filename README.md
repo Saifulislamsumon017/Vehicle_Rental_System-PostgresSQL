@@ -76,7 +76,7 @@ real-world vehicle rental workflow.
 ## 📊 Entity Relationship Diagram (ERD)
 
 🔗 **Public ERD Link:**  
-👉 https://lucid.app/your-public-erd-link-here
+👉 https://drawsql.app/teams/php-33/diagrams/vehicle-rental-system-2
 
 > The ERD illustrates:
 >
