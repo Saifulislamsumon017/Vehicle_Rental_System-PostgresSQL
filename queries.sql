@@ -72,6 +72,17 @@ WHERE type = 'car' AND availability_status = 'available';
 
 
 -- Query 4: GROUP BY & HAVING
+SELECT 
+    v.vehicle_id,
+    v.name AS vehicle_name,
+    COUNT(b.booking_id) AS total_bookings
+FROM vehicles v
+JOIN bookings b 
+    ON v.vehicle_id = b.vehicle_id
+GROUP BY 
+    v.vehicle_id, v.name
+HAVING 
+    COUNT(b.booking_id) > 2;
 
 
 

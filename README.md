@@ -14,7 +14,6 @@ constraints, and SQL query writing** following real-world business logic.
 - [Database Design](#database-design)
 - [Entity Relationship Diagram (ERD)](#entity-relationship-diagram-erd)
 - [Technologies Used](#technologies-used)
-- [SQL Queries](#sql-queries)
 - [Theory Questions (Viva Practice)](#theory-questions-viva-practice)
 - [Author](#author)
 
@@ -67,14 +66,10 @@ real-world vehicle rental workflow.
 
 ### 🔗 Relationships
 
-- **One-to-Many:**  
-  One **User** can create multiple **Bookings**
-
-- **Many-to-One:**  
-  Multiple **Bookings** can reference the same **Vehicle**
-
-- **One-to-One (Logical):**  
-  Each **Booking** is linked to exactly **one User** and **one Vehicle**
+- **One-to-Many:** One **User** can create multiple **Bookings**
+- **Many-to-One:** Multiple **Bookings** can reference the same **Vehicle**
+- **One-to-One (Logical):** Each **Booking** is linked to exactly **one User**
+  and **one Vehicle**
 
 ---
 
@@ -83,7 +78,7 @@ real-world vehicle rental workflow.
 🔗 **Public ERD Link:**  
 👉 https://lucid.app/your-public-erd-link-here
 
-> The ERD clearly illustrates:
+> The ERD illustrates:
 >
 > - Primary Keys (PK)
 > - Foreign Keys (FK)
@@ -100,66 +95,142 @@ real-world vehicle rental workflow.
   - ERD Design
   - Primary & Foreign Keys
   - CHECK & UNIQUE Constraints
-  - JOIN, EXISTS, WHERE, GROUP BY, HAVING
+  - JOIN, WHERE, GROUP BY, HAVING
 
 ---
 
-## 🧠 Theory Questions (Viva Practice)
+## 🧠 Theory Questions (Viva Practice – Spoken Version)
 
-> _This section is prepared for viva practice. Answers should be explained
-> clearly in your own words during the recorded presentation._
+> _Prepared for viva and presentation practice.  
+> Answers are written in both **English and Bangla**._
 
 ---
 
-### ❓ Question 1
+### ✅ Question 1
 
 **What is a foreign key and why is it important in relational databases?**
 
-A **foreign key** is a column (or group of columns) in one table that refers to
-the **primary key of another table**.  
-It is important because it maintains **referential integrity**, ensuring that
-relationships between tables remain valid.  
-Foreign keys prevent invalid data, such as creating a booking for a user or
-vehicle that does not exist.
+#### 🔹 English (Spoken Answer)
+
+A foreign key is a column in one table that refers to the primary key of another
+table.  
+Its main purpose is to create a relationship between two tables.
+
+Foreign keys are important because they maintain **data integrity**.  
+They make sure that we cannot insert **invalid data**.  
+For example, if an `order` table has a `user_id`, that user must exist in the
+`users` table.
+
+So, foreign keys help keep data **consistent, accurate, and connected** across
+tables.
+
+#### 🔹 বাংলা (Spoken Answer)
+
+Foreign key হলো একটি টেবিলের এমন একটি কলাম, যা অন্য একটি টেবিলের **primary key**
+কে রেফার করে।
+
+এটা খুব গুরুত্বপূর্ণ কারণ এটি টেবিলগুলোর মধ্যে **সম্পর্ক তৈরি করে**  
+এবং ভুল বা **invalid ডাটা** ঢুকতে বাধা দেয়।
+
+যেমন, যদি `order` টেবিলে `user_id` থাকে, তাহলে সেই user অবশ্যই `users` টেবিলে
+থাকতে হবে।
+
+এইভাবে foreign key ডাটাকে **সঠিক ও consistent** রাখে।
 
 ---
 
-### ❓ Question 2
+### ✅ Question 2
 
 **What is the difference between WHERE and HAVING clauses in SQL?**
 
-The `WHERE` clause is used to filter **rows before grouping**, while the
-`HAVING` clause is used to filter **groups after aggregation**.  
-`WHERE` works with individual records, whereas `HAVING` works with aggregate
-functions like `COUNT`, `SUM`, or `AVG`.
+#### 🔹 English (Spoken Answer)
+
+The **WHERE** clause is used to filter rows **before grouping**.  
+It works on **individual records**.
+
+The **HAVING** clause is used to filter **groups after GROUP BY**.  
+It is mainly used with **aggregate functions** like `COUNT`, `SUM`, or `AVG`.
+
+So, WHERE is used **before GROUP BY**, and HAVING is used **after GROUP BY**.
+
+#### 🔹 বাংলা (Spoken Answer)
+
+`WHERE` clause ব্যবহার করা হয় **row level এ filter করার জন্য**,  
+মানে GROUP BY এর **আগেই কাজ করে**।
+
+`HAVING` clause ব্যবহার করা হয় **GROUP BY এর পরে**,  
+এবং সাধারণত `COUNT`, `SUM` এর মতো **aggregate function** এর সাথে।
+
+সংক্ষেপে:
+
+- WHERE → grouping এর আগে
+- HAVING → grouping এর পরে
 
 ---
 
-### ❓ Question 3
+### ✅ Question 3
 
 **What is a primary key and what are its characteristics?**
 
-A **primary key** uniquely identifies each record in a table.  
+#### 🔹 English (Spoken Answer)
+
+A **primary key** is a column that **uniquely identifies each record** in a
+table.
+
 Its main characteristics are:
 
 - It must be **unique**
 - It cannot be **NULL**
-- Each table can have **only one primary key** Primary keys ensure that every
-  row can be identified reliably.
+- There can be **only one primary key** in a table
+- It ensures **entity integrity**
+
+For example, `user_id` is commonly used as a primary key.
+
+#### 🔹 বাংলা (Spoken Answer)
+
+Primary key হলো এমন একটি কলাম, যা টেবিলের প্রতিটি রেকর্ডকে **আলাদা করে চিহ্নিত
+করে**।
+
+এর বৈশিষ্ট্যগুলো হলো:
+
+- **Unique** হতে হবে
+- **NULL** হতে পারবে না
+- একটি টেবিলে মাত্র **একটি primary key** থাকে
+- এটি ডাটার **integrity** নিশ্চিত করে
+
+যেমন, `id` বা `user_id` সাধারণত primary key হয়।
 
 ---
 
-### ❓ Question 4
+### ✅ Question 4
 
 **What is the difference between INNER JOIN and LEFT JOIN in SQL?**
 
-An **INNER JOIN** returns only the rows where matching values exist in both
-tables.  
-A **LEFT JOIN** returns all rows from the left table and the matched rows from
-the right table; if there is no match, NULL values are returned for the right
-table.  
-LEFT JOIN is useful when you want to include all records from one table even if
-no related data exists.
+#### 🔹 English (Spoken Answer)
+
+An **INNER JOIN** returns only the records that **match in both tables**.
+
+A **LEFT JOIN** returns **all records from the left table**,  
+and matching records from the right table.  
+If there is no match, the result will show **NULL**.
+
+So:
+
+- INNER JOIN → shows **common data**
+- LEFT JOIN → shows **all data from the left table**
+
+#### 🔹 বাংলা (Spoken Answer)
+
+**INNER JOIN** শুধু সেই রেকর্ডগুলো দেখায়,  
+যেগুলো দুই টেবিলেই **match করে**।
+
+**LEFT JOIN** বাম টেবিলের **সব ডাটা** দেখায়,  
+আর ডান টেবিলে match না থাকলে সেখানে **NULL** দেখায়।
+
+সংক্ষেপে:
+
+- INNER JOIN → common data
+- LEFT JOIN → left table এর সব data
 
 ---
 
