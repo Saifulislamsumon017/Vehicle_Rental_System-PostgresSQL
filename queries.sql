@@ -73,11 +73,6 @@ WHERE type = 'car' AND availability_status = 'available';
 
 -- Query 4: GROUP BY & HAVING
 
-SELECT v.name AS vehicle_name, COUNT(b.booking_id) AS total_bookings
-FROM bookings b
-INNER JOIN vehicles v ON b.vehicle_id = v.vehicle_id
-GROUP BY v.vehicle_id
-HAVING COUNT(b.booking_id) > 2;
 
 
 
